@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design tokens ─── */
+:root {
+  /* Palette — Profile B Dark Editorial, brand hue 270 (indigo) */
+  --color-bg:            oklch(8% 0.012 270);
+  --color-surface:       oklch(13% 0.015 270);
+  --color-surface-raised:oklch(17% 0.018 270);
+  --color-text:          oklch(88% 0.006 270);
+  --color-text-muted:    oklch(52% 0.02 270);
+  --color-text-subtle:   oklch(35% 0.015 270);
+  --color-primary:       oklch(88% 0.006 270);
+  --color-accent:        oklch(73% 0.16 55);
+  --color-border:        oklch(20% 0.012 270);
+  --color-border-subtle: oklch(15% 0.01 270);
+
+  /* Typography */
+  --font-display: 'Bebas Neue';
+  --font-body:    'Barlow';
+}
+
+/* ─── Reset ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ─── Typography utilities ─── */
+.font-display {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.text-display {
+  font-size: clamp(4.5rem, 13vw, 11rem);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.text-hero {
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.text-heading {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.0;
+  text-transform: uppercase;
+}
+
+/* ─── Section eyebrow — signature splice mark ─── */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* The amber splice mark — the signature move */
+.eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 36px;
+  height: 1.5px;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* ─── Film poster gradient placeholders ─── */
+.poster-indigo {
+  background: linear-gradient(
+    160deg,
+    oklch(18% 0.04 270) 0%,
+    oklch(10% 0.02 270) 60%,
+    oklch(8% 0.012 270) 100%
+  );
+}
+.poster-amber {
+  background: linear-gradient(
+    140deg,
+    oklch(22% 0.06 50) 0%,
+    oklch(12% 0.03 50) 55%,
+    oklch(8% 0.012 270) 100%
+  );
+}
+.poster-teal {
+  background: linear-gradient(
+    150deg,
+    oklch(20% 0.05 200) 0%,
+    oklch(11% 0.025 200) 60%,
+    oklch(8% 0.012 270) 100%
+  );
+}
+.poster-rose {
+  background: linear-gradient(
+    155deg,
+    oklch(18% 0.06 20) 0%,
+    oklch(10% 0.03 20) 60%,
+    oklch(8% 0.012 270) 100%
+  );
+}
+.poster-green {
+  background: linear-gradient(
+    145deg,
+    oklch(19% 0.05 145) 0%,
+    oklch(10% 0.025 145) 60%,
+    oklch(8% 0.012 270) 100%
+  );
+}
+.poster-slate {
+  background: linear-gradient(
+    160deg,
+    oklch(16% 0.03 240) 0%,
+    oklch(10% 0.015 240) 60%,
+    oklch(8% 0.012 270) 100%
+  );
+}
+
+/* ─── Hover transition defaults ─── */
+.transition-film {
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+/* ─── Focus rings ─── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ─── Grain overlay — atmospheric film effect ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-subtle); }
+
+/* ─── Selection ─── */
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+}
